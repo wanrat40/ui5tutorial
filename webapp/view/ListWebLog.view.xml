@@ -1,0 +1,82 @@
+<mvc:View controllerName="com.cuerp.ui5tutorial.controller.ListWebLog"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:filterbar="sap.ui.comp.filterbar"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <content>
+        <f:DynamicPage id="dynamicPage" headerExpanded="true" xmlns:f="sap.f">
+            <f:header>
+                <f:DynamicPageHeader id="dynamicPageHeader" class="sapUiSmallMargin">
+                    <f:content>
+                        <filterbar:FilterBar search="onSearch">
+                            <filterbar:filterGroupItems>
+
+                                <filterbar:FilterGroupItem groupName="filterGroup" name="log" label ="{i18n>Log Title}" visibleInFilterBar="true">
+                                    <filterbar:control>
+                                        <Input value="{scarData>/filterBar/log_title}" placeholder="{i18n>filterPlaceholder}" />
+                                    </filterbar:control>
+                                </filterbar:FilterGroupItem>
+
+                                <filterbar:FilterGroupItem groupName="filterGroupSelect" name="log_status" label ="{i18n>Log Status}" visibleInFilterBar="true">
+                                    <filterbar:control>
+                                        <Select selectedKey="{scarData>/filterBar/log_status}">
+                                            <items>
+                                                <core:Item key="" text="{i18n>all}" />
+                                                <core:Item key="completed" text="{i18n>completed}" />
+                                                <core:Item key="pending" text="{i18n>pending}" />
+                                                <core:Item key="canceled" text="{i18n>canceled}" />
+                                            </items>
+                                        </Select>
+                                    </filterbar:control>
+                                </filterbar:FilterGroupItem>
+
+                            </filterbar:filterGroupItems>
+                        </filterbar:FilterBar>
+                    </f:content>
+                </f:DynamicPageHeader>
+            </f:header>
+            <f:content>
+                <Table id="idWebLogTable" selectionChange="onSelectionChangeWebLogTable" mode="SingleSelectMaster" items="{path: 'scarData>/webLogHeaders', sorter: { path: 'log_date', descending: true }}">
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="{i18n>Log List}" />
+                            <ToolbarSpacer ></ToolbarSpacer>
+                            <SearchField value="{scarData>/searchText}" liveChange="onLiveChange" placeholder="{i18n>searchPlaceholder}" width="auto" />
+                            <Button text="{i18n>Create Web Log}" width="auto" type="Emphasized" press="onCreateWebLog" />
+                        </Toolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column>
+                            <Text text="{i18n>Title}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Detail}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Status}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Created Date}" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Active">
+                            <cells>
+                                <Text text="{scarData>log_title}" />
+                                <Text text="{scarData>log_detail}" />
+                                <ObjectStatus text="{scarData>log_status}" 
+                                state="{= ${scarData>log_status} === 'completed' ? 'Success' : ${scarData>log_status} === 'pending' ? 'Warning' : 'Error'}" 
+                                inverted="true" 
+                                />
+                                <Text text="{path : 'scarData>log_date', type : 'sap.ui.model.type.DateTime', formatOptions : { pattern: 'dd/MM/yyyy' }}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </f:content>
+        </f:DynamicPage>
+    </content>
+    </Page>
+</mvc:View>

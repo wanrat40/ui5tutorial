@@ -1,0 +1,109 @@
+{
+  "_version": "1.82.0",
+  "sap.app": {
+    "id": "com.cuerp.ui5tutorial",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.3",
+      "toolsId": "2309d812-402a-4be3-a7a3-02e479cfd887"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.145.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.cuerp.ui5tutorial.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.cuerp.ui5tutorial.view",
+        "async": true,
+        "viewPath": "com.cuerp.ui5tutorial.view"
+      },
+      "routes": [
+        {
+          "name": "RouteListWebLog",
+          "pattern": ":?query:",
+          "target": [
+            "TargetListWebLog"
+          ]
+        },
+        {
+          "name": "RouteDetailWebLog",
+          "pattern": "detail/:mode:/:id:",
+          "target": [
+            "TargetDetailWebLog"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetListWebLog": {
+          "id": "ListWebLog",
+          "name": "ListWebLog"
+        },
+        "TargetDetailWebLog": {
+          "id": "DetailWebLog",
+          "name": "DetailWebLog"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.cuerp.ui5tutorial.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,91 @@
+<mvc:View controllerName="com.cuerp.ui5tutorial.controller.DetailWebLog"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:filterbar="sap.ui.comp.filterbar"
+    xmlns:f="sap.f"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns="sap.m">
+
+    <uxap:ObjectPageLayout 
+        id="ObjectPageLayout" 
+        showTitleInHeaderContent="true"
+        showHeaderContent="true"
+        showAnchorBar="true"
+        showFooter="false" 
+        upperCaseAnchorBar="false"
+    >
+        <uxap:headerTitle>
+            <uxap:ObjectPageHeader 
+                objectImageShape="Circle"
+                isActionAreaAlwaysVisible="true"
+                isObjectIconAlwaysVisible="false"
+                isObjectTitleAlwaysVisible="false"
+                isObjectSubtitleAlwaysVisible="false"
+                objectTitle="Web Log Detail"
+                objectImageURI="sap-icon://it-system"
+            >
+                <uxap:actions>
+                    <Button text="Back"  press="onPressBack" />
+                    <Button text="Create New Web Log" visible="{= ${scarData>/mode} === 'create' }" type="Emphasized" press="onPressCreateWebLog" />
+                    <Button text="Update Web Log" visible="{= ${scarData>/mode} === 'edit' }" type="Emphasized" press="onPressCreateWebLog" />
+                    <Button text="Delete Web Log" visible="{= ${scarData>/mode} === 'delete' }" type="Emphasized" press="onPressCreateWebLog" />
+                </uxap:actions>
+            </uxap:ObjectPageHeader>
+        </uxap:headerTitle>
+        <uxap:headerContent>
+            <Title text="Title" titleStyle="H6"></Title>
+        </uxap:headerContent>
+
+        <uxap:sections>
+            <uxap:ObjectPageSection id="detailSection" title="Log Header">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <Text text="This is the detail of the web log." />
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Log Detail">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <form:Form editable="true">
+                            <form:layout>
+                                <form:ResponsiveGridLayout 
+                                    labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                                    emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+                                    columnsXL="1" columnsL="1" columnsM="1" 
+                                ></form:ResponsiveGridLayout>
+
+                            </form:layout>
+                            
+                                <form:FormContainer title="General">
+                                    <form:formElements>
+                                        <form:FormElement label="Title">
+                                            <form:fields>
+                                                <Input value="{scarData>/log_title}" required="true" />
+                                            </form:fields>
+                                        </form:FormElement>
+                                        
+                                        <form:FormElement label="Detail">
+                                            <form:fields>
+                                                <TextArea value="{scarData>/log_detail}" rows="4" width="100%" />
+                                            </form:fields>
+                                        </form:FormElement>
+                                    </form:formElements>
+                                       
+                                    
+                                </form:FormContainer>                              
+                            
+
+
+                        </form:Form>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>        
+   
+    </uxap:ObjectPageLayout>
+    
+</mvc:View>
